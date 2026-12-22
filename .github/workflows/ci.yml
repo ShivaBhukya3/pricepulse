@@ -21,4 +21,4 @@ jobs:
       - name: Syntax check
         run: python -m py_compile app.py src/generate_data.py src/models.py src/optimizer.py tests/test_models.py
       - name: Run unit tests
-        run: pytest -v
+        run: python -m pytest -v
