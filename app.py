@@ -349,12 +349,20 @@ def main():
 
     with tab1:
         k1, k2, k3, k4 = st.columns(4)
-        k1.metric("Current Avg Price", f"₹{base_price:,.2f}", f"Unit COGS: ₹{unit_cogs:,.0f}")
+        k1.metric(
+            "Current Avg Price",
+            f"₹{base_price:,.2f}",
+            f"Unit COGS: ₹{unit_cogs:,.0f}",
+            delta_color="off",
+            delta_arrow="off",
+        )
         k2.metric(
             "Causal Elasticity (ε)",
             f"{causal_res.elasticity:.3f}",
             f"95% CI: [{causal_res.ci_low:.2f}, {causal_res.ci_high:.2f}]",
-        )
+            delta_color="off",
+            delta_arrow="off",
+            )
         k3.metric(
             "Optimal Price",
             f"₹{opt_res.optimal.price:,.2f}",
